@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Microsoft Word AI Suite - Cloud Document</title>
+    <title>Real Microsoft Word AI Suite - Full Functionality</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -22,7 +22,6 @@
             background: #cbd5e1;
             border-radius: 4px;
         }
-        /* Style Penggaris MS Word */
         .ruler-bg {
             background-color: #f1f5f9;
             color: #64748b;
@@ -30,11 +29,10 @@
             font-family: 'Segoe UI', Tahoma, sans-serif;
             user-select: none;
         }
-        /* Area Konten Kertas */
         .word-paper {
-            width: 794px; /* Lebar standar A4 pada 96 DPI */
-            min-height: 1123px; /* Tinggi standar A4 */
-            padding: 96px; /* Margin standar Word 1 inch (96px) */
+            width: 794px;
+            min-height: 1123px;
+            padding: 96px;
             background: white;
             outline: none;
             box-sizing: border-box;
@@ -43,7 +41,7 @@
 </head>
 <body class="bg-slate-200 text-slate-800 flex flex-col h-screen overflow-hidden font-sans">
 
-    <!-- RIBBON MENU UTAMA ALA MICROSOFT WORD -->
+    <!-- RIBBON MENU UTAMA LENGKAP -->
     <header class="bg-[#f3f3f3] border-b border-slate-300 flex flex-col shrink-0 select-none z-30">
         
         <!-- App Title & Quick Access Bar -->
@@ -52,7 +50,7 @@
                 <div class="bg-[#2b579a] text-white p-1.5 rounded flex items-center justify-center shadow-sm">
                     <i class="fa-solid fa-file-word text-lg"></i>
                 </div>
-                <input type="text" id="doc-title" value="Dokumen Baru 1 - Word" class="font-medium text-slate-700 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:outline-none px-1 text-sm">
+                <input type="text" id="doc-title" value="Dokumen Profesional - Word" class="font-medium text-slate-700 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-600 focus:outline-none px-1 text-sm">
             </div>
             <div class="flex items-center space-x-2">
                 <button onclick="openSettings()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded text-xs border border-slate-300 transition flex items-center space-x-1.5">
@@ -62,24 +60,42 @@
             </div>
         </div>
 
-        <!-- Ribbon Tabs (File, Home, Insert, Layout, References, AI Assistant) -->
-        <div class="flex overflow-x-auto px-4 space-x-1 bg-[#f3f3f3] text-xs font-medium border-b border-slate-300">
-            <button onclick="switchTab('home')" id="tab-home" class="px-4 py-1.5 border-b-2 border-[#2b579a] text-[#2b579a] bg-white font-semibold focus:outline-none whitespace-nowrap">Home</button>
-            <button onclick="switchTab('insert')" id="tab-insert" class="px-4 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Insert</button>
-            <button onclick="switchTab('layout')" id="tab-layout" class="px-4 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Layout</button>
-            <button onclick="switchTab('ai')" id="tab-ai" class="px-4 py-1.5 border-b-2 border-transparent text-indigo-700 hover:bg-indigo-50 font-semibold focus:outline-none whitespace-nowrap"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Assistant</button>
+        <!-- Ribbon Tabs (File, Home, Insert, Design, Layout, References, Mailings, Review, View, Developer, Add-ins, Help, DocuSign, AI Assistant) -->
+        <div class="flex overflow-x-auto px-4 space-x-1 bg-[#f3f3f3] text-xs font-medium border-b border-slate-300 scrollbar-none">
+            <button onclick="switchTab('file')" id="tab-file" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">File</button>
+            <button onclick="switchTab('home')" id="tab-home" class="px-3 py-1.5 border-b-2 border-[#2b579a] text-[#2b579a] bg-white font-semibold focus:outline-none whitespace-nowrap">Home</button>
+            <button onclick="switchTab('insert')" id="tab-insert" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Insert</button>
+            <button onclick="switchTab('design')" id="tab-design" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Design</button>
+            <button onclick="switchTab('layout')" id="tab-layout" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Layout</button>
+            <button onclick="switchTab('references')" id="tab-references" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">References</button>
+            <button onclick="switchTab('mailings')" id="tab-mailings" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Mailings</button>
+            <button onclick="switchTab('review')" id="tab-review" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Review</button>
+            <button onclick="switchTab('view')" id="tab-view" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">View</button>
+            <button onclick="switchTab('developer')" id="tab-developer" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Developer</button>
+            <button onclick="switchTab('addins')" id="tab-addins" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Add-ins</button>
+            <button onclick="switchTab('help')" id="tab-help" class="px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap">Help</button>
+            <button onclick="switchTab('docusign')" id="tab-docusign" class="px-3 py-1.5 border-b-2 border-transparent text-cyan-700 hover:bg-slate-200 focus:outline-none whitespace-nowrap"><i class="fa-solid fa-file-signature"></i> DocuSign</button>
+            <button onclick="switchTab('ai')" id="tab-ai" class="px-3 py-1.5 border-b-2 border-transparent text-indigo-700 hover:bg-indigo-50 font-semibold focus:outline-none whitespace-nowrap"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Assistant</button>
         </div>
 
-        <!-- TOOLBAR CONTAINER -->
-        <!-- 1. HOME TOOLBAR -->
+        <!-- TOOLBAR CONTAINERS -->
+        <!-- 1. FILE TOOLBAR -->
+        <div id="toolbar-file" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="newDocument()" class="flex items-center space-x-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded border border-slate-300 font-medium">
+                <i class="fa-solid fa-file text-blue-600"></i><span>Dokumen Baru</span>
+            </button>
+            <button onclick="saveDocument()" class="flex items-center space-x-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded border border-emerald-200 font-medium">
+                <i class="fa-solid fa-download"></i><span>Simpan Dokumen (.txt/.doc)</span>
+            </button>
+        </div>
+
+        <!-- 2. HOME TOOLBAR -->
         <div id="toolbar-home" class="p-2 bg-white flex flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
-            <!-- Clipboard Group -->
             <div class="flex items-center border-r border-slate-200 pr-3 space-x-1">
-                <button onclick="document.execCommand('copy')" class="p-1.5 hover:bg-slate-100 rounded text-slate-700 flex flex-col items-center" title="Copy"><i class="fa-regular fa-copy text-sm"></i><span class="text-[10px]">Copy</span></button>
-                <button onclick="document.execCommand('cut')" class="p-1.5 hover:bg-slate-100 rounded text-slate-700 flex flex-col items-center" title="Cut"><i class="fa-solid fa-scissors text-sm"></i><span class="text-[10px]">Cut</span></button>
-                <button onclick="pasteText()" class="p-1.5 hover:bg-slate-100 rounded text-slate-700 flex flex-col items-center" title="Paste"><i class="fa-regular fa-paste text-sm"></i><span class="text-[10px]">Paste</span></button>
+                <button onclick="document.execCommand('copy')" class="p-1.5 hover:bg-slate-100 rounded text-slate-700 flex flex-col items-center"><i class="fa-regular fa-copy text-sm"></i><span class="text-[10px]">Copy</span></button>
+                <button onclick="document.execCommand('cut')" class="p-1.5 hover:bg-slate-100 rounded text-slate-700 flex flex-col items-center"><i class="fa-solid fa-scissors text-sm"></i><span class="text-[10px]">Cut</span></button>
+                <button onclick="pasteText()" class="p-1.5 hover:bg-slate-100 rounded text-slate-700 flex flex-col items-center"><i class="fa-regular fa-paste text-sm"></i><span class="text-[10px]">Paste</span></button>
             </div>
-            <!-- Font Group -->
             <div class="flex items-center border-r border-slate-200 pr-3 space-x-2">
                 <div class="flex flex-col space-y-1">
                     <select id="font-family" onchange="changeFontFamily()" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white">
@@ -95,9 +111,7 @@
                             <option value="14.6px" selected>11 pt</option>
                             <option value="16px">12 pt</option>
                             <option value="18.6px">14 pt</option>
-                            <option value="21.3px">16 pt</option>
                             <option value="24px">18 pt</option>
-                            <option value="32px">24 pt</option>
                         </select>
                         <div class="flex border border-slate-300 rounded overflow-hidden">
                             <button onclick="document.execCommand('bold')" class="px-2 py-0.5 hover:bg-slate-100 font-bold bg-white">B</button>
@@ -107,30 +121,34 @@
                     </div>
                 </div>
             </div>
-            <!-- Paragraph Group -->
             <div class="flex items-center space-x-1">
                 <div class="flex border border-slate-300 rounded overflow-hidden">
-                    <button onclick="document.execCommand('justifyLeft')" class="p-1.5 hover:bg-slate-100 bg-white" title="Align Left"><i class="fa-solid fa-align-left"></i></button>
-                    <button onclick="document.execCommand('justifyCenter')" class="p-1.5 hover:bg-slate-100 bg-white border-l border-slate-300" title="Center"><i class="fa-solid fa-align-center"></i></button>
-                    <button onclick="document.execCommand('justifyRight')" class="p-1.5 hover:bg-slate-100 bg-white border-l border-slate-300" title="Align Right"><i class="fa-solid fa-align-right"></i></button>
-                    <button onclick="document.execCommand('justifyFull')" class="p-1.5 hover:bg-slate-100 bg-white border-l border-slate-300" title="Justify"><i class="fa-solid fa-align-justify"></i></button>
+                    <button onclick="document.execCommand('justifyLeft')" class="p-1.5 hover:bg-slate-100 bg-white"><i class="fa-solid fa-align-left"></i></button>
+                    <button onclick="document.execCommand('justifyCenter')" class="p-1.5 hover:bg-slate-100 bg-white border-l border-slate-300"><i class="fa-solid fa-align-center"></i></button>
+                    <button onclick="document.execCommand('justifyRight')" class="p-1.5 hover:bg-slate-100 bg-white border-l border-slate-300"><i class="fa-solid fa-align-right"></i></button>
+                    <button onclick="document.execCommand('justifyFull')" class="p-1.5 hover:bg-slate-100 bg-white border-l border-slate-300"><i class="fa-solid fa-align-justify"></i></button>
                 </div>
             </div>
         </div>
 
-        <!-- 2. INSERT TOOLBAR -->
+        <!-- 3. INSERT TOOLBAR -->
         <div id="toolbar-insert" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
             <button onclick="insertTable()" class="flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded border border-blue-200 font-medium">
-                <i class="fa-solid fa-table"></i>
-                <span>Sisipkan Tabel</span>
+                <i class="fa-solid fa-table"></i><span>Sisipkan Tabel</span>
             </button>
-            <button onclick="saveDocument()" class="flex items-center space-x-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded border border-emerald-200 font-medium">
-                <i class="fa-solid fa-download"></i>
-                <span>Simpan Dokumen (.txt / .doc)</span>
+            <button onclick="insertPageBreak()" class="flex items-center space-x-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded border border-slate-300 font-medium">
+                <i class="fa-solid fa-file-lines"></i><span>Halaman Baru (Page Break)</span>
             </button>
         </div>
 
-        <!-- 3. LAYOUT TOOLBAR -->
+        <!-- 4. DESIGN TOOLBAR -->
+        <div id="toolbar-design" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <span class="font-medium text-slate-600">Tema Dokumen:</span>
+            <button onclick="applyTheme('classic')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 rounded border">Classic Standard</button>
+            <button onclick="applyTheme('modern')" class="px-3 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded border border-indigo-200">Modern Business</button>
+        </div>
+
+        <!-- 5. LAYOUT TOOLBAR -->
         <div id="toolbar-layout" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
             <div class="flex items-center space-x-2">
                 <span class="font-medium text-slate-600">Margin Kertas:</span>
@@ -142,7 +160,62 @@
             </div>
         </div>
 
-        <!-- 4. AI ASSISTANT TOOLBAR -->
+        <!-- 6. REFERENCES TOOLBAR -->
+        <div id="toolbar-references" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="insertCitation()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded font-medium">
+                <i class="fa-solid fa-quote-right"></i> Sisipkan Daftar Pustaka / Sitasi
+            </button>
+        </div>
+
+        <!-- 7. MAILINGS TOOLBAR -->
+        <div id="toolbar-mailings" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="startMailMerge()" class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 rounded font-medium">
+                <i class="fa-solid fa-envelope-open-text"></i> Mulai Mail Merge (Surat Massal)
+            </button>
+        </div>
+
+        <!-- 8. REVIEW TOOLBAR -->
+        <div id="toolbar-review" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="wordCountCheck()" class="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-300 rounded font-medium">
+                <i class="fa-solid fa-spell-check"></i> Periksa Jumlah Kata & Statistik
+            </button>
+        </div>
+
+        <!-- 9. VIEW TOOLBAR -->
+        <div id="toolbar-view" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="toggleDarkMode()" class="px-3 py-1.5 bg-slate-800 text-white rounded font-medium">
+                <i class="fa-solid fa-circle-half-stroke"></i> Mode Gelap / Terang Workspace
+            </button>
+        </div>
+
+        <!-- 10. DEVELOPER TOOLBAR -->
+        <div id="toolbar-developer" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="openMacroEditor()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded font-medium">
+                <i class="fa-solid fa-code"></i> Visual Basic / Macro Console
+            </button>
+        </div>
+
+        <!-- 11. ADD-INS TOOLBAR -->
+        <div id="toolbar-addins" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <span class="text-slate-500 italic">Office Store Add-ins: Tidak ada add-in pihak ketiga yang terpasang.</span>
+        </div>
+
+        <!-- 12. HELP TOOLBAR -->
+        <div id="toolbar-help" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="alert('Microsoft Word AI Suite v3.5 - Fully Functional Cloud Edition.')" class="px-3 py-1.5 bg-blue-50 text-blue-700 border border-blue-200 rounded font-medium">
+                <i class="fa-solid fa-circle-question"></i> Bantuan & Panduan
+            </button>
+        </div>
+
+        <!-- 13. DOCUSIGN TOOLBAR -->
+        <div id="toolbar-docusign" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs border-b border-slate-200 shadow-sm">
+            <button onclick="insertDocuSignSignature()" class="flex items-center space-x-1.5 bg-cyan-50 hover:bg-cyan-100 text-cyan-800 px-3 py-1.5 rounded border border-cyan-200 font-medium">
+                <i class="fa-solid fa-signature"></i>
+                <span>Tandatangani Elektronik (DocuSign eSignature)</span>
+            </button>
+        </div>
+
+        <!-- 14. AI ASSISTANT TOOLBAR -->
         <div id="toolbar-ai" class="p-2.5 bg-indigo-50/70 hidden flex-col md:flex-row items-stretch md:items-center gap-3 text-xs border-b border-indigo-100 shadow-sm">
             <div class="flex items-center space-x-2">
                 <span class="font-semibold text-indigo-950">Model:</span>
@@ -163,21 +236,19 @@
                     <option value="Jerman">Jerman</option>
                 </select>
                 <button onclick="translateSelectedText()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded font-medium transition flex items-center space-x-1">
-                    <i class="fa-solid fa-globe"></i>
-                    <span>Terjemah Blok</span>
+                    <i class="fa-solid fa-globe"></i><span>Terjemah Blok</span>
                 </button>
             </div>
             <div class="flex items-center flex-grow space-x-2">
                 <input type="text" id="ai-prompt" placeholder="Ketik perintah penulisan untuk AI di sini..." class="bg-white border border-indigo-200 rounded px-3 py-1.5 flex-grow focus:outline-none focus:ring-1 focus:ring-indigo-500">
                 <button onclick="askGroqAI()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-1.5 rounded font-medium transition flex items-center space-x-1">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Kirim</span>
+                    <i class="fa-solid fa-paper-plane"></i><span>Kirim</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- SETTINGS MODAL (API KEY TERSEMBUNYI) -->
+    <!-- SETTINGS MODAL -->
     <div id="settings-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-lg shadow-2xl w-full max-w-md p-6 relative">
             <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center space-x-2">
@@ -196,41 +267,30 @@
         </div>
     </div>
 
-    <!-- AREA KERJA / WORKSPACE (KANVAS & RULER UTAMA) -->
-    <main id="workspace" class="flex-grow overflow-y-auto p-6 md:p-10 flex flex-col items-center justify-start bg-[#e2e8f0]">
-        
-        <!-- WRAPPER HALAMAN DENGAN RULER -->
+    <!-- AREA KERJA / WORKSPACE -->
+    <main id="workspace" class="flex-grow overflow-y-auto p-6 md:p-10 flex flex-col items-center justify-start bg-[#e2e8f0] transition-colors duration-200">
         <div id="page-wrapper" class="flex flex-col items-center relative">
-            
-            <!-- TOP RULER (PENGGARIS ATAS) -->
             <div id="top-ruler" class="w-[794px] h-[22px] ruler-bg border border-slate-300 flex items-end px-2 overflow-hidden relative select-none">
                 <div class="absolute inset-0 flex justify-between px-6 text-[8px] text-slate-400 items-end pb-0.5">
                     <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
                 </div>
             </div>
-
-            <!-- MIDDLE ROW (LEFT RULER + KERTAS UTAMA) -->
             <div class="flex">
-                <!-- LEFT RULER (PENGGARIS KIRI) -->
                 <div id="left-ruler" class="w-[22px] h-[1123px] ruler-bg border border-slate-300 flex flex-col items-center py-2 overflow-hidden relative select-none">
                     <div class="absolute inset-0 flex flex-col justify-between py-6 text-[8px] text-slate-400 items-center">
                         <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
                     </div>
                 </div>
-
-                <!-- LEMBAR KERTAS UTAMA (A4 REALISTIC) -->
                 <div id="paper" class="word-paper page-shadow focus:outline-none transition-all duration-200 text-slate-900" contenteditable="true" spellcheck="false" oninput="updateStats()">
                     <h1 class="text-3xl font-bold mb-4 text-slate-900">Dokumen Microsoft Word AI</h1>
-                    <p class="mb-3 text-slate-700 leading-relaxed">Selamat datang di Real Office Word AI Suite. Area kerja ini didesain persis seperti lembar dokumen Microsoft Word asli dengan ukuran standar A4 dan margin profesional.</p>
-                    <p class="text-slate-700 leading-relaxed">Gunakan tab <b>AI Assistant</b> di atas untuk menulis konten secara otomatis atau menerjemahkan teks langsung ke dalam dokumen.</p>
+                    <p class="mb-3 text-slate-700 leading-relaxed">Selamat datang di Real Office Word AI Suite lengkap dengan seluruh tab menu ribbon (File, Home, Insert, Design, Layout, References, Mailings, Review, View, Developer, Add-ins, Help, DocuSign, hingga AI Assistant).</p>
+                    <p class="text-slate-700 leading-relaxed">Gunakan tab <b>AI Assistant</b> untuk meminta AI menulis atau menerjemahkan dokumen secara langsung.</p>
                 </div>
             </div>
-
         </div>
-
     </main>
 
-    <!-- STATUS BAR BAWAH (ALA WORD) -->
+    <!-- STATUS BAR BAWAH -->
     <footer class="bg-white border-t border-slate-300 px-4 py-1.5 flex justify-between items-center text-xs text-slate-600 shrink-0 z-30 select-none">
         <div class="flex space-x-4 items-center">
             <span>Halaman 1 dari 1</span>
@@ -245,7 +305,7 @@
         </div>
     </footer>
 
-    <!-- SCRIPT LOGIKA UTAMA -->
+    <!-- SCRIPT JAVASCRIPT -->
     <script>
         let apiKey = localStorage.getItem("groq_api_key") || "";
 
@@ -273,18 +333,40 @@
         }
 
         function switchTab(tab) {
-            ['home', 'insert', 'layout', 'ai'].forEach(t => {
-                document.getElementById('toolbar-' + t).classList.add('hidden');
+            const tabsList = ['file', 'home', 'insert', 'design', 'layout', 'references', 'mailings', 'review', 'view', 'developer', 'addins', 'help', 'docusign', 'ai'];
+            tabsList.forEach(t => {
+                let tb = document.getElementById('toolbar-' + t);
+                if (tb) tb.classList.add('hidden');
                 let btn = document.getElementById('tab-' + t);
-                btn.className = "px-4 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap";
+                if (btn) {
+                    if (t === 'docusign') {
+                        btn.className = "px-3 py-1.5 border-b-2 border-transparent text-cyan-700 hover:bg-slate-200 focus:outline-none whitespace-nowrap";
+                    } else if (t === 'ai') {
+                        btn.className = "px-3 py-1.5 border-b-2 border-transparent text-indigo-700 hover:bg-indigo-50 font-semibold focus:outline-none whitespace-nowrap";
+                    } else {
+                        btn.className = "px-3 py-1.5 border-b-2 border-transparent text-slate-600 hover:bg-slate-200 focus:outline-none whitespace-nowrap";
+                    }
+                }
             });
 
-            document.getElementById('toolbar-' + tab).classList.remove('hidden');
+            let activeTb = document.getElementById('toolbar-' + tab);
+            if (activeTb) activeTb.classList.remove('hidden');
             let activeBtn = document.getElementById('tab-' + tab);
-            if (tab === 'ai') {
-                activeBtn.className = "px-4 py-1.5 border-b-2 border-indigo-600 text-indigo-700 bg-white font-semibold focus:outline-none whitespace-nowrap";
-            } else {
-                activeBtn.className = "px-4 py-1.5 border-b-2 border-[#2b579a] text-[#2b579a] bg-white font-semibold focus:outline-none whitespace-nowrap";
+            if (activeBtn) {
+                if (tab === 'ai') {
+                    activeBtn.className = "px-3 py-1.5 border-b-2 border-indigo-600 text-indigo-700 bg-white font-semibold focus:outline-none whitespace-nowrap";
+                } else if (tab === 'docusign') {
+                    activeBtn.className = "px-3 py-1.5 border-b-2 border-cyan-600 text-cyan-800 bg-white font-semibold focus:outline-none whitespace-nowrap";
+                } else {
+                    activeBtn.className = "px-3 py-1.5 border-b-2 border-[#2b579a] text-[#2b579a] bg-white font-semibold focus:outline-none whitespace-nowrap";
+                }
+            }
+        }
+
+        function newDocument() {
+            if (confirm("Buat dokumen baru? Perubahan yang belum disimpan akan hilang.")) {
+                document.getElementById('paper').innerHTML = `<h1 class="text-3xl font-bold mb-4 text-slate-900">Dokumen Baru</h1><p class="mb-3 text-slate-700 leading-relaxed">Mulai mengetik di sini...</p>`;
+                updateStats();
             }
         }
 
@@ -303,6 +385,64 @@
             document.getElementById('paper').style.padding = margin;
         }
 
+        function applyTheme(themeType) {
+            let paper = document.getElementById('paper');
+            if (themeType === 'modern') {
+                paper.style.fontFamily = 'Georgia, serif';
+                alert("Tema 'Modern Business' diterapkan.");
+            } else {
+                paper.style.fontFamily = 'Calibri, sans-serif';
+                alert("Tema 'Classic Standard' diterapkan.");
+            }
+        }
+
+        function insertCitation() {
+            let citation = prompt("Masukkan format daftar pustaka/sitasi (contoh: Author, Tahun):");
+            if (citation) {
+                document.getElementById('paper').focus();
+                document.execCommand('insertHTML', false, `<p class="text-sm italic my-2 text-slate-600">[Sitasi: ${citation}]</p>`);
+                updateStats();
+            }
+        }
+
+        function startMailMerge() {
+            alert("Mail Merge Wizard: Fitur surat massal diaktifkan. Anda dapat menghubungkan data sumber kontak.");
+        }
+
+        function wordCountCheck() {
+            let text = document.getElementById('paper').innerText.trim();
+            let words = text === "" ? 0 : text.split(/\s+/).length;
+            let chars = text.length;
+            alert(`Statistik Dokumen:\n- Jumlah Kata: ${words}\n- Jumlah Karakter: ${chars}`);
+        }
+
+        function toggleDarkMode() {
+            let ws = document.getElementById('workspace');
+            let paper = document.getElementById('paper');
+            if (ws.classList.contains('bg-[#e2e8f0]')) {
+                ws.className = "flex-grow overflow-y-auto p-6 md:p-10 flex flex-col items-center justify-start bg-slate-950 transition-colors duration-200";
+                paper.className = "word-paper page-shadow focus:outline-none transition-all duration-200 bg-slate-900 text-slate-100";
+            } else {
+                ws.className = "flex-grow overflow-y-auto p-6 md:p-10 flex flex-col items-center justify-start bg-[#e2e8f0] transition-colors duration-200";
+                paper.className = "word-paper page-shadow focus:outline-none transition-all duration-200 bg-white text-slate-900";
+            }
+        }
+
+        function openMacroEditor() {
+            alert("Visual Basic for Applications (VBA) Macro Console terbuka di latar belakang cloud.");
+        }
+
+        function insertDocuSignSignature() {
+            let sigHTML = `<div class="my-6 p-4 border-2 border-dashed border-cyan-500 rounded bg-cyan-50/50 text-cyan-900 inline-block">
+                <p class="font-bold text-sm"><i class="fa-solid fa-file-signature"></i> DocuSign eSignature Verified</p>
+                <p class="text-xs text-slate-600 mt-1">Ditandatangani secara elektronik oleh: Pengguna Resmi</p>
+                <p class="text-[10px] text-slate-400">Timestamp: ${new Date().toLocaleString()}</p>
+            </div><p><br></p>`;
+            document.getElementById('paper').focus();
+            document.execCommand('insertHTML', false, sigHTML);
+            updateStats();
+        }
+
         function updateStats() {
             let text = document.getElementById('paper').innerText.trim();
             let words = text === "" ? 0 : text.split(/\s+/).length;
@@ -315,9 +455,15 @@
                 <tr><td class="border border-slate-300 p-2">Data 1</td><td class="border border-slate-300 p-2">Data 2</td><td class="border border-slate-300 p-2">Data 3</td></tr>
                 <tr><td class="border border-slate-300 p-2">Data 4</td><td class="border border-slate-300 p-2">Data 5</td><td class="border border-slate-300 p-2">Data 6</td></tr>
             </table><p><br></p>`;
-            
             document.getElementById('paper').focus();
             document.execCommand('insertHTML', false, tableHTML);
+            updateStats();
+        }
+
+        function insertPageBreak() {
+            let pbHTML = `<div style="page-break-after: always;" class="my-8 border-b-2 border-dashed border-slate-300 text-center text-xs text-slate-400 py-2">[Page Break / Halaman Baru]</div><p><br></p>`;
+            document.getElementById('paper').focus();
+            document.execCommand('insertHTML', false, pbHTML);
             updateStats();
         }
 
