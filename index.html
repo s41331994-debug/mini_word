@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Word AI Suite - Cloud Document</title>
+    <!-- Tailwind CSS untuk Desain Modern & Responsive -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        .ruler-bg {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            font-size: 9px;
+            font-family: sans-serif;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex flex-col h-screen overflow-hidden font-sans">
+
+    <!-- TOP APP BAR / RIBBON -->
+    <header class="bg-white border-b border-slate-200 flex flex-col shrink-0 select-none z-20">
+        <div class="flex items-center justify-between px-4 py-2 border-b border-slate-100">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-file-word text-blue-600 text-xl"></i>
+                <input type="text" id="doc-title" value="Document1 - Word AI" class="font-semibold text-slate-700 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:outline-none px-1 text-sm md:text-base">
+            </div>
+            <div class="flex items-center space-x-2 text-xs md:text-sm">
+                <select id="theme-selector" onchange="changeTheme()" class="bg-slate-50 border border-slate-300 rounded px-2 py-1 focus:outline-none">
+                    <option value="light">LightTheme</option>
+                    <option value="dark">Dark Elegance</option>
+                    <option value="sepia">Sepia Classic</option>
+                </select>
+                <button onclick="openSettings()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded border border-slate-300 transition" title="Pengaturan & API Key">
+                    <i class="fa-solid fa-gear text-slate-600"></i> Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Ribbon Tabs -->
+        <div class="flex overflow-x-auto px-4 space-x-4 bg-slate-50 text-xs md:text-sm font-medium border-b border-slate-200">
+            <button onclick="switchTab('home')" id="tab-home" class="py-2 border-b-2 border-blue-600 text-blue-600 focus:outline-none whitespace-nowrap">Home</button>
+            <button onclick="switchTab('insert')" id="tab-insert" class="py-2 border-b-2 border-transparent text-slate-600 hover:text-slate-900 focus:outline-none whitespace-nowrap">Insert</button>
+            <button onclick="switchTab('ai')" id="tab-ai" class="py-2 border-b-2 border-transparent text-indigo-600 font-semibold focus:outline-none whitespace-nowrap"><i class="fa-solid fa-wand-magic-sparkles"></i> Groq AI</button>
+        </div>
+
+        <!-- Ribbon Toolbars Container -->
+        <div id="toolbar-home" class="p-2 bg-white flex flex-wrap items-center gap-3 text-xs md:text-sm">
+            <div class="flex items-center border-r border-slate-200 pr-3 space-x-1">
+                <button onclick="document.execCommand('copy')" class="p-1.5 hover:bg-slate-100 rounded text-slate-700" title="Copy"><i class="fa-regular fa-copy"></i></button>
+                <button onclick="document.execCommand('cut')" class="p-1.5 hover:bg-slate-100 rounded text-slate-700" title="Cut"><i class="fa-solid fa-scissors"></i></button>
+                <button onclick="pasteText()" class="p-1.5 hover:bg-slate-100 rounded text-slate-700" title="Paste"><i class="fa-regular fa-paste"></i></button>
+            </div>
+            <div class="flex items-center border-r border-slate-200 pr-3 space-x-2">
+                <select id="font-family" onchange="changeFontFamily()" class="border border-slate-300 rounded px-1.5 py-1 text-xs">
+                    <option value="Calibri">Calibri</option>
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                </select>
+                <select id="font-size" onchange="changeFontSize()" class="border border-slate-300 rounded px-1.5 py-1 text-xs">
+                    <option value="12px">10pt</option>
+                    <option value="14px" selected>11pt</option>
+                    <option value="16px">12pt</option>
+                    <option value="18px">14pt</option>
+                    <option value="24px">18pt</option>
+                </select>
+                <div class="flex space-x-0.5 border border-slate-300 rounded overflow-hidden">
+                    <button onclick="document.execCommand('bold')" class="px-2 py-1 hover:bg-slate-100 font-bold">B</button>
+                    <button onclick="document.execCommand('italic')" class="px-2 py-1 hover:bg-slate-100 italic">I</button>
+                    <button onclick="document.execCommand('underline')" class="px-2 py-1 hover:bg-slate-100 underline">U</button>
+                </div>
+            </div>
+            <div class="flex items-center space-x-1">
+                <button onclick="document.execCommand('justifyLeft')" class="p-1.5 hover:bg-slate-100 rounded"><i class="fa-solid fa-align-left"></i></button>
+                <button onclick="document.execCommand('justifyCenter')" class="p-1.5 hover:bg-slate-100 rounded"><i class="fa-solid fa-align-center"></i></button>
+                <button onclick="document.execCommand('justifyRight')" class="p-1.5 hover:bg-slate-100 rounded"><i class="fa-solid fa-align-right"></i></button>
+            </div>
+        </div>
+
+        <div id="toolbar-insert" class="p-2 bg-white hidden flex-wrap items-center gap-3 text-xs md:text-sm">
+            <button onclick="insertTable()" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1.5 rounded border border-blue-200 transition font-medium">
+                <i class="fa-solid fa-table"></i> Insert Tabel 3x3
+            </button>
+            <button onclick="saveDocument()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded border border-emerald-200 transition font-medium">
+                <i class="fa-solid fa-download"></i> Download / Simpan (.txt)
+            </button>
+        </div>
+
+        <div id="toolbar-ai" class="p-3 bg-indigo-50/60 hidden flex-col md:flex-row items-stretch md:items-center gap-3 text-xs md:text-sm border-t border-indigo-100">
+            <div class="flex items-center space-x-2">
+                <span class="font-semibold text-indigo-900 whitespace-nowrap">Model:</span>
+                <select id="ai-model" class="bg-white border border-indigo-200 rounded px-2 py-1 text-xs focus:outline-none">
+                    <option value="groq/compound">groq/compound</option>
+                    <option value="meta-llama/llama-prompt-guard-2-86m">llama-prompt-guard-2</option>
+                    <option value="openai/gpt-oss-20b">openai/gpt-oss-20b</option>
+                    <option value="qwen/qwen3.8-27b" selected>qwen/qwen3.8-27b</option>
+                </select>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="font-semibold text-indigo-900 whitespace-nowrap">Terjemah:</span>
+                <select id="target-lang" class="bg-white border border-indigo-200 rounded px-2 py-1 text-xs focus:outline-none">
+                    <option value="Inggris" selected>Inggris</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Arab">Arab</option>
+                    <option value="Jepang">Jepang</option>
+                    <option value="Jerman">Jerman</option>
+                    <option value="Italia">Italia</option>
+                </select>
+                <button onclick="translateSelectedText()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded shadow-sm font-medium transition whitespace-nowrap">
+                    <i class="fa-solid fa-globe"></i> Terjemah Blok
+                </button>
+            </div>
+            <div class="flex items-center flex-grow space-x-2">
+                <input type="text" id="ai-prompt" placeholder="Ketik perintah untuk Groq AI di sini..." class="bg-white border border-indigo-200 rounded px-3 py-1 flex-grow focus:outline-none focus:ring-1 focus:ring-indigo-500 text-xs md:text-sm">
+                <button onclick="askGroqAI()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded shadow-sm font-medium transition whitespace-nowrap">
+                    <i class="fa-solid fa-paper-plane"></i> Kirim
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">
+            <h3 class="text-lg font-semibold text-slate-800 mb-4"><i class="fa-solid fa-gear text-slate-600"></i> Pengaturan Aplikasi</h3>
+            <div class="mb-4">
+                <label class="block text-xs font-medium text-slate-600 mb-1">Masukkan Groq API Key Anda:</label>
+                <div class="relative">
+                    <input type="password" id="modal-api-key" placeholder="gsk_..." class="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">Kunci aman dan hanya tersimpan secara lokal di browser Anda (LocalStorage).</p>
+            </div>
+            <div class="flex justify-end space-x-2">
+                <button onclick="closeSettings()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-sm transition">Batal</button>
+                <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-sm transition">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN WORKSPACE DENGAN RULER -->
+    <main id="workspace" class="flex-grow overflow-y-auto p-4 md:p-8 flex flex-col items-center justify-start bg-slate-200 transition-colors duration-300">
+        
+        <div id="page-wrapper" class="flex flex-col items-center">
+            
+            <!-- TOP RULER -->
+            <div id="top-ruler" class="w-[750px] h-[20px] ruler-bg border border-slate-300 flex items-end px-1 overflow-hidden relative select-none">
+                <div class="absolute inset-0 flex justify-between px-2 text-[8px] text-slate-400">
+                    <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+                </div>
+            </div>
+
+            <!-- MIDDLE ROW (LEFT RULER + PAPER) -->
+            <div class="flex">
+                <!-- LEFT RULER -->
+                <div id="left-ruler" class="w-[20px] h-[900px] ruler-bg border border-slate-300 flex flex-col items-center py-1 overflow-hidden relative select-none">
+                    <div class="absolute inset-0 flex flex-col justify-between py-2 text-[8px] text-slate-400 items-center">
+                        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+                    </div>
+                </div>
+
+                <!-- LEMBAR KERTAS UTAMA -->
+                <div id="paper" class="page-shadow bg-white w-[750px] min-h-[900px] p-8 md:p-12 rounded-sm focus:outline-none transition-all duration-200" contenteditable="true" spellcheck="false" oninput="updateStats()">
+                    <h1 class="text-2xl font-bold mb-4 text-slate-800">Selamat Datang di Modern Word AI Suite</h1>
+                    <p class="mb-3 text-slate-600">Silakan atur Groq API Key Anda melalui menu <b>Settings <i class="fa-solid fa-gear"></i></b> di pojok kanan atas sebelum menggunakan fitur AI.</p>
+                    <p class="text-slate-600">Ketik dokumen Anda di sini dan manfaatkan fitur asisten AI secara instan!</p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- STATUS BAR BAWAH -->
+    <footer class="bg-white border-t border-slate-200 px-4 py-1.5 flex justify-between items-center text-xs text-slate-500 shrink-0 z-20">
+        <div id="status-info" class="flex space-x-4">
+            <span>Halaman 1 dari 1</span>
+            <span>•</span>
+            <span id="word-count">0 Kata</span>
+        </div>
+        <div class="flex items-center space-x-2">
+            <span class="hidden md:inline">Cloud Ready</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+        let defaultEnvApiKey = typeof process !== 'undefined' && process.env ? process.env.GROQ_API_KEY : "";
+        let apiKey = localStorage.getItem("groq_api_key") || defaultEnvApiKey || "";
+
+        function openSettings() {
+            document.getElementById('modal-api-key').value = apiKey;
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            let val = document.getElementById('modal-api-key').value.trim();
+            if (val) {
+                apiKey = val;
+                localStorage.setItem("groq_api_key", apiKey);
+                alert("API Key berhasil disimpan di browser Anda!");
+            } else {
+                localStorage.removeItem("groq_api_key");
+                apiKey = defaultEnvApiKey || "";
+                alert("API Key lokal dikosongkan.");
+            }
+            closeSettings();
+        }
+
+        function switchTab(tab) {
+            document.getElementById('toolbar-home').classList.add('hidden');
+            document.getElementById('toolbar-insert').classList.add('hidden');
+            document.getElementById('toolbar-ai').classList.add('hidden');
+
+            document.getElementById('tab-home').className = "py-2 border-b-2 border-transparent text-slate-600 hover:text-slate-900 focus:outline-none whitespace-nowrap";
+            document.getElementById('tab-insert').className = "py-2 border-b-2 border-transparent text-slate-600 hover:text-slate-900 focus:outline-none whitespace-nowrap";
+            document.getElementById('tab-ai').className = "py-2 border-b-2 border-transparent text-indigo-600 hover:text-slate-900 focus:outline-none whitespace-nowrap";
+
+            if (tab === 'home') {
+                document.getElementById('toolbar-home').classList.remove('hidden');
+                document.getElementById('tab-home').className = "py-2 border-b-2 border-blue-600 text-blue-600 font-semibold focus:outline-none whitespace-nowrap";
+            } else if (tab === 'insert') {
+                document.getElementById('toolbar-insert').classList.remove('hidden');
+                document.getElementById('tab-insert').className = "py-2 border-b-2 border-blue-600 text-blue-600 font-semibold focus:outline-none whitespace-nowrap";
+            } else if (tab === 'ai') {
+                document.getElementById('toolbar-ai').classList.remove('hidden');
+                document.getElementById('tab-ai').className = "py-2 border-b-2 border-indigo-600 text-indigo-600 font-semibold focus:outline-none whitespace-nowrap";
+            }
+        }
+
+        function changeTheme() {
+            let theme = document.getElementById('theme-selector').value;
+            let workspace = document.getElementById('workspace');
+            let paper = document.getElementById('paper');
+            let topRuler = document.getElementById('top-ruler');
+            let leftRuler = document.getElementById('left-ruler');
+
+            if (theme === 'dark') {
+                workspace.className = "flex-grow overflow-y-auto p-4 md:p-8 flex flex-col items-center justify-start bg-slate-950 transition-colors duration-300";
+                paper.className = "page-shadow bg-slate-900 text-slate-100 w-[750px] min-h-[900px] p-8 md:p-12 rounded-sm focus:outline-none transition-all duration-200";
+                topRuler.style.backgroundColor = "#1e1e1e"; topRuler.style.color = "#a1a1aa"; topRuler.style.borderColor = "#3f3f46";
+                leftRuler.style.backgroundColor = "#1e1e1e"; leftRuler.style.color = "#a1a1aa"; leftRuler.style.borderColor = "#3f3f46";
+            } else if (theme === 'sepia') {
+                workspace.className = "flex-grow overflow-y-auto p-4 md:p-8 flex flex-col items-center justify-start bg-[#e6d5b8] transition-colors duration-300";
+                paper.className = "page-shadow bg-[#fdf6e2] text-[#5f4b32] w-[750px] min-h-[900px] p-8 md:p-12 rounded-sm focus:outline-none transition-all duration-200";
+                topRuler.style.backgroundColor = "#f4e4bc"; topRuler.style.color = "#5f4b32"; topRuler.style.borderColor = "#d8c29d";
+                leftRuler.style.backgroundColor = "#f4e4bc"; leftRuler.style.color = "#5f4b32"; leftRuler.style.borderColor = "#d8c29d";
+            } else {
+                workspace.className = "flex-grow overflow-y-auto p-4 md:p-8 flex flex-col items-center justify-start bg-slate-200 transition-colors duration-300";
+                paper.className = "page-shadow bg-white text-slate-800 w-[750px] min-h-[900px] p-8 md:p-12 rounded-sm focus:outline-none transition-all duration-200";
+                topRuler.style.backgroundColor = "#f8f9fa"; topRuler.style.color = "#6c757d"; topRuler.style.borderColor = "#cbd5e1";
+                leftRuler.style.backgroundColor = "#f8f9fa"; leftRuler.style.color = "#6c757d"; leftRuler.style.borderColor = "#cbd5e1";
+            }
+        }
+
+        function changeFontFamily() {
+            let font = document.getElementById('font-family').value;
+            document.getElementById('paper').style.fontFamily = font;
+        }
+
+        function changeFontSize() {
+            let size = document.getElementById('font-size').value;
+            document.getElementById('paper').style.fontSize = size;
+        }
+
+        function updateStats() {
+            let text = document.getElementById('paper').innerText.trim();
+            let words = text === "" ? 0 : text.split(/\s+/).length;
+            document.getElementById('word-count').innerText = words + " Kata";
+        }
+
+        function insertTable() {
+            let tableHTML = `<table class="w-full border-collapse border border-slate-400 my-4">
+                <tr><th class="border border-slate-300 p-2 bg-slate-100">Header 1</th><th class="border border-slate-300 p-2 bg-slate-100">Header 2</th><th class="border border-slate-300 p-2 bg-slate-100">Header 3</th></tr>
+                <tr><td class="border border-slate-300 p-2">Data 1</td><td class="border border-slate-300 p-2">Data 2</td><td class="border border-slate-300 p-2">Data 3</td></tr>
+                <tr><td class="border border-slate-300 p-2">Data 4</td><td class="border border-slate-300 p-2">Data 5</td><td class="border border-slate-300 p-2">Data 6</td></tr>
+            </table><p><br></p>`;
+            
+            document.getElementById('paper').focus();
+            document.execCommand('insertHTML', false, tableHTML);
+        }
+
+        function saveDocument() {
+            let title = document.getElementById('doc-title').value || "document";
+            let content = document.getElementById('paper').innerText;
+            let blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            let link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = title + ".txt";
+            link.click();
+        }
+
+        async function pasteText() {
+            try {
+                let text = await navigator.clipboard.readText();
+                document.getElementById('paper').focus();
+                document.execCommand('insertText', false, text);
+            } catch (err) {
+                alert("Gunakan shortcut Ctrl+V untuk paste langsung pada browser.");
+            }
+        }
+
+        async function callGroqAPI(promptText) {
+            if (!apiKey) {
+                alert("Groq API Key belum diatur! Silakan buka menu Settings (ikon roda gigi) di pojok kanan atas untuk memasukkan API Key Anda.");
+                openSettings();
+                return null;
+            }
+            let model = document.getElementById('ai-model').value;
+            try {
+                let response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + apiKey,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        model: model,
+                        messages: [
+                            { role: "system", content: "Anda adalah asisten penulisan dokumen profesional. Berikan langsung isi tulisan/jawaban yang diminta tanpa basa-basi pengantar." },
+                            { role: "user", content: promptText }
+                        ],
+                        temperature: 0.7
+                    })
+                });
+                let data = await response.json();
+                if (data.choices && data.choices.length > 0) {
+                    return data.choices[0].message.content;
+                } else {
+                    throw new Error(data.error?.message || "Gagal memproses AI");
+                }
+            } catch (error) {
+                alert("Groq AI Error: " + error.message);
+                return null;
+            }
+        }
+
+        async function askGroqAI() {
+            let prompt = document.getElementById('ai-prompt').value.trim();
+            if (!prompt) {
+                alert("Masukkan prompt terlebih dahulu!");
+                return;
+            }
+            let btn = event.target;
+            let originalText = btn.innerHTML;
+            btn.innerText = "Memproses...";
+            
+            let result = await callGroqAPI(prompt);
+            if (result) {
+                let paper = document.getElementById('paper');
+                paper.focus();
+
+                let formattedResult = result.trim().replace(/\n/g, '<br>');
+                let htmlRes = `<p>${formattedResult}</p><p><br></p>`;
+                
+                document.execCommand('insertHTML', false, htmlRes);
+                document.getElementById('ai-prompt').value = "";
+                updateStats();
+            }
+            btn.innerHTML = originalText;
+        }
+
+        async function translateSelectedText() {
+            let selection = window.getSelection();
+            let selectedText = selection.toString().trim();
+            if (!selectedText) {
+                alert("Silakan sorot (blok) teks di lembar kertas terlebih dahulu yang ingin diterjemahkan!");
+                return;
+            }
+            let targetLang = document.getElementById('target-lang').value;
+            let prompt = `Terjemahkan teks berikut ke dalam bahasa ${targetLang}. Berikan hanya hasil terjemahannya saja tanpa penjelasan tambahan:\n\n${selectedText}`;
+            
+            let result = await callGroqAPI(prompt);
+            if (result) {
+                document.getElementById('paper').focus();
+                document.execCommand('insertText', false, result.trim());
+                updateStats();
+            }
+        }
+    </script>
+</body>
+</html>
